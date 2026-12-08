@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yük İlanları</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#16213a">
+<style>
+ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#16213a;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+ img{width:120px;height:120px;border-radius:28px;box-shadow:0 6px 24px #0008}
+ h1{margin:0;font-size:24px}
+ a.btn{background:#f2a516;color:#16213a;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;font-size:18px}
+ p{margin:0;opacity:.8;max-width:320px;line-height:1.4}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>Yük İlanları</h1>
+<a class="btn" id="go" href="https://claude.ai/artifact/MztDonu15g1C4KFwVLdDrD">Uygulamayı aç</a>
+<p id="tip">Ana ekrana eklemek için Chrome menüsünden (⋮) <b>"Uygulamayı yükle"</b> ya da <b>"Ana ekrana ekle"</b>'yi seç.</p>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+var app=matchMedia('(display-mode: standalone)').matches||location.search.indexOf('app=1')>-1;
+if(app){document.getElementById('tip').textContent='Açılıyor…';location.replace(document.getElementById('go').href);}
+</script>
+</body>
+</html>
